@@ -16,7 +16,7 @@ I recommend reading through this README to understand the commitment. But if you
 
 ## What is rippled?
 
-[rippled](https://github.com/XRPLF/rippled) is the reference server implementation for the XRP Ledger, a decentralized public blockchain built for fast, low-cost, and reliable value transfer. Unlike proof-of-work or proof-of-stake networks, the XRP Ledger uses a unique consensus protocol where a network of independent validators agrees on the order and validity of transactions every 3-5 seconds.
+[rippled](https://github.com/XRPLF/xrpld) is the reference server implementation for the XRP Ledger, a decentralized public blockchain built for fast, low-cost, and reliable value transfer. Unlike proof-of-work or proof-of-stake networks, the XRP Ledger uses a unique consensus protocol where a network of independent validators agrees on the order and validity of transactions every 3-5 seconds.
 
 rippled is the software that powers this network. It validates transactions, maintains the ledger history, and participates in the consensus process. You can run rippled as a **stock node** (tracking the ledger, serving API requests) or as a **validator** (actively participating in consensus and voting on the network's future).
 
@@ -61,7 +61,7 @@ Governance voting is configured in `rippled.cfg` or via the admin API. This is d
 - **Verify your domain.** Prove you control the identity associated with your validator.
 - **Participate in governance.** Don't ignore amendment votes. Understand what you're voting for.
 - **Be reachable.** The community should be able to identify and contact you.
-- **Stay informed.** Subscribe to [rippled releases](https://github.com/XRPLF/rippled/releases) and the [XRPL Google Group](https://groups.google.com/g/ripple-server).
+- **Stay informed.** Subscribe to [rippled releases](https://github.com/XRPLF/xrpld/releases) and the [XRPL Google Group](https://groups.google.com/g/ripple-server).
 
 ### The Stakes
 
@@ -250,7 +250,7 @@ This guide draws from official documentation, core developer insights, and produ
 - [XRPL: Amendments](https://xrpl.org/docs/concepts/networks-and-servers/amendments)
 - [XRPL Blog: Running an XRP Ledger Validator](https://xrpl.org/blog/2020/running-an-xrp-ledger-validator)
 - [XLS-50d: Healthy Validator Infrastructure Distribution](https://github.com/XRPLF/XRPL-Standards/discussions/145)
-- [rippled GitHub Repository](https://github.com/XRPLF/rippled)
+- [xrpld GitHub Repository](https://github.com/XRPLF/xrpld)
 
 ---
 

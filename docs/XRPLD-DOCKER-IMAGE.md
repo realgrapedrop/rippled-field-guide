@@ -133,7 +133,7 @@ pub   rsa4096 2026-08-18 [SC]
 uid                      XRPLF Packages <distribution@xrplf.org>
 ```
 
-The fingerprint must match what the [install guide](https://github.com/XRPLF/rippled/blob/develop/docs/install.md) and [xrpl.org](https://xrpl.org/docs/infrastructure/installation/install-rippled-on-ubuntu) publish. If it doesn't, stop. The key has rotated before, so confirm any new one from both sources.
+The fingerprint must match what the [install guide](https://github.com/XRPLF/xrpld/blob/develop/docs/install.md) and [xrpl.org](https://xrpl.org/docs/infrastructure/installation/install-rippled-on-ubuntu) publish. If it doesn't, stop. The key has rotated before, so confirm any new one from both sources.
 
 ### Build Step 2: Build the Image
 
@@ -331,7 +331,7 @@ The official 3.4.1 image was already up, but I hadn't found it yet, so I used Op
 - [WietseWind/docker-xrpld#31](https://github.com/WietseWind/docker-xrpld/issues/31): `xrpllabsofficial/xrpld` retired in favour of it
 - [xrpl.org: Introducing XRP Ledger version 3.4.1](https://xrpl.org/blog/2026/xrpld-3.4.1): the emergency release, the DEB SHA-256, the commit hash, and the 2026-10-09 expectation
 - [xrpl.org: Introducing XRP Ledger version 3.4.0](https://xrpl.org/blog/2026/xrpld-3.4.0): the packages moved to packages.xrplf.org with the XRPLF key
-- [XRPLF/rippled install.md](https://github.com/XRPLF/rippled/blob/develop/docs/install.md): the APT steps and the key fingerprint
+- [XRPLF/xrpld install.md](https://github.com/XRPLF/xrpld/blob/develop/docs/install.md): the APT steps and the key fingerprint
 - [xrpl.org: Install on Ubuntu or Debian Linux](https://xrpl.org/docs/infrastructure/installation/install-rippled-on-ubuntu): the fingerprint, and the supported Ubuntu versions
 - [xrpl.org: Amendments](https://xrpl.org/docs/concepts/networks-and-servers/amendments): the two-week, 80% rule
 
@@ -371,7 +371,7 @@ After any edit, rerun the Build Step 3 test before you swap.
 # Why this exists: xrpld 3.4.x is published as signed DEB and RPM packages at
 # packages.xrplf.org, and the install guide has no Docker section. This file
 # follows that guide's APT steps exactly, inside an image:
-#   https://github.com/XRPLF/rippled/blob/4a4fded2eba11427c48ce3f24d9c1aea5e7a9d17/docs/install.md#L34-L83
+#   https://github.com/XRPLF/xrpld/blob/4a4fded2eba11427c48ce3f24d9c1aea5e7a9d17/docs/install.md#L34-L83
 #
 # It is written as a drop-in replacement for xrpllabsofficial/xrpld, which
 # stops at 3.3.0. "The previous image" below means that one.
@@ -510,7 +510,7 @@ LABEL org.opencontainers.image.title="xrpld" \
       org.opencontainers.image.version="${XRPLD_VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.source="https://packages.xrplf.org/repository/deb-stable" \
-      org.opencontainers.image.documentation="https://github.com/XRPLF/rippled/blob/release/3.4.x/docs/install.md" \
+      org.opencontainers.image.documentation="https://github.com/XRPLF/xrpld/blob/release/3.4.x/docs/install.md" \
       org.opencontainers.image.licenses="ISC" \
       org.opencontainers.image.base.name="docker.io/library/ubuntu:24.04" \
       org.opencontainers.image.base.digest="sha256:008173c23f95b170204355c12626cb5a965d779a7e1283b09e9cffbb1bf33ca3" \

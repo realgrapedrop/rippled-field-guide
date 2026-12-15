@@ -1141,7 +1141,7 @@ Those caps did their job against the flood, but they caught legitimate non-UNL v
 1. A brand-new unlisted master key can be **rejected once the cache cap is full** (the node has no room to remember you).
 2. The **outbound-relay gate** means an unlisted manifest is **accepted by the first peer but not shared onward** — it dies at the first hop and never propagates to a node an explorer is crawling.
 
-This is tracked upstream as [rippled issue #7926, "3.2.1 manifest gossip broken for non-UNL validators"](https://github.com/XRPLF/rippled/issues/7926) (opened 2026-08-02).
+This is tracked upstream as [rippled issue #7926, "3.2.1 manifest gossip broken for non-UNL validators"](https://github.com/XRPLF/xrpld/issues/7926) (opened 2026-08-02).
 
 **3.3.0 — relieves the pressure, but is not a full fix.** The next release raised the cache cap (**100 → 300**) and made it configurable, and corrected the per-message size limit. That genuinely helps effect (1): with a larger, tunable cache, a legitimate non-UNL key is far less likely to be dropped for want of room. **But 3.3.0 did not remove the outbound-relay gate** — the cap on *passing untrusted manifests along*. So effect (2) is largely unchanged: even on 3.3.0 your manifest may not be relayed past the peers that already know it, an explorer's crawler may never receive it, and the page can keep 404ing.
 
@@ -1219,7 +1219,7 @@ This is the uncomfortable part: manifest propagation is a property of the **netw
 - **Raising your own untrusted cap doesn't help either.** xrpld 3.3.0 makes `kMaxUntrustedCount` configurable, but that setting governs how many untrusted manifests *your* node accepts from others — it does nothing for how other nodes treat *your* manifest.
 - The only thing that reliably fixes discovery for a non-UNL validator is the relay behavior changing **network-wide**, which is out of your hands.
 
-That said, the gate throttles gossip rather than sealing it off. Peer connections churn, more of the network upgrades, and a manifest can eventually land on a node an explorer crawls. Non-UNL validators have reappeared on XRPSCAN this way while [#7926](https://github.com/XRPLF/rippled/issues/7926) was still open, with no local change. Treat discovery as delayed, not dead.
+That said, the gate throttles gossip rather than sealing it off. Peer connections churn, more of the network upgrades, and a manifest can eventually land on a node an explorer crawls. Non-UNL validators have reappeared on XRPSCAN this way while [#7926](https://github.com/XRPLF/xrpld/issues/7926) was still open, with no local change. Treat discovery as delayed, not dead.
 
 ### What's upstream, and the honest timeline
 
@@ -1257,7 +1257,7 @@ None of this needs a change on your node. The real fixes are coming in three pla
 
 1. **XRPSCAN**, which has been responsive and is shipping incrementally.
 2. **The validator history service** (the shared database explorers read from). The lookup bug affecting these validators has been found, and an issue is open ([validator-history-service#503](https://github.com/ripple/validator-history-service/issues/503)).
-3. **rippled itself** ([#7926](https://github.com/XRPLF/rippled/issues/7926)), which has to start relaying manifests for unlisted validators again. That's the root of everything on this page.
+3. **rippled itself** ([#7926](https://github.com/XRPLF/xrpld/issues/7926)), which has to start relaying manifests for unlisted validators again. That's the root of everything on this page.
 
 Small teams maintain these services, mostly for free, and they've been quick to engage when given a clear report. Give the fixes time to land. Keep your node healthy, check back with the commands above, and resist the urge to change config that was never broken.
 
@@ -1477,7 +1477,7 @@ watch -n 5 'rippled server_info | grep -E "server_state|complete_ledgers|peers"'
 |---------|--------------|
 | Stuck on `disconnected` | Firewall blocking port 51235, no outbound connectivity |
 | `connected` for 5-10 minutes after a restart | Normal. The node is waiting to acquire the current validated ledger from peers (`Need consensus ledger` in the log). Past ~15 minutes, check `rippled peers` and consider `[ips_fixed]` toward known-good hubs |
-| `connected` for 40+ minutes after a restart | Not normal, and not yet explained. Keep the store and the logs, and check for a crash loop before wiping anything. Under investigation in [rippled #8518](https://github.com/XRPLF/rippled/issues/8518) |
+| `connected` for 40+ minutes after a restart | Not normal, and not yet explained. Keep the store and the logs, and check for a crash loop before wiping anything. Under investigation in [rippled #8518](https://github.com/XRPLF/xrpld/issues/8518) |
 | `complete_ledgers` empty after a restart | Normal until the node syncs. See [An Empty Range After a Restart Is Normal](#initial-sync) |
 | Very slow sync | Undersized hardware, disk I/O bottleneck |
 | `server_state` cycling | Resource exhaustion, check RAM and disk |
@@ -1792,7 +1792,7 @@ With `advisory_delete=0`, the next rotation starts near `LastRotatedLedger + onl
 
 **Source**
 
-This issue was identified by [@shortthefomo](https://github.com/shortthefomo) and documented in [rippled issue #6202](https://github.com/XRPLF/rippled/issues/6202), with technical explanation from Ripple engineer [@ximinez](https://github.com/ximinez). The disk sizing formula, and the catch that this guide's old GB figures had gone stale, came from Kris Dangerfield ([@krisdangerfield](https://x.com/krisdangerfield)). The stop guidance and the restart behavior in [Initial Sync](#initial-sync) come from [rippled issue #8518](https://github.com/XRPLF/rippled/issues/8518), with the startup sequence explained by [@ximinez](https://github.com/ximinez).
+This issue was identified by [@shortthefomo](https://github.com/shortthefomo) and documented in [rippled issue #6202](https://github.com/XRPLF/xrpld/issues/6202), with technical explanation from Ripple engineer [@ximinez](https://github.com/ximinez). The disk sizing formula, and the catch that this guide's old GB figures had gone stale, came from Kris Dangerfield ([@krisdangerfield](https://x.com/krisdangerfield)). The stop guidance and the restart behavior in [Initial Sync](#initial-sync) come from [rippled issue #8518](https://github.com/XRPLF/xrpld/issues/8518), with the startup sequence explained by [@ximinez](https://github.com/ximinez).
 
 ### advisory_delete
 
@@ -3035,9 +3035,9 @@ Keeping rippled updated is essential. Outdated servers can become amendment bloc
 | Channel | URL | What You Get |
 |---------|-----|--------------|
 | **ripple-server mailing list** | [groups.google.com/g/ripple-server](https://groups.google.com/g/ripple-server) | Release announcements, urgent upgrade notices, amendment alerts. **Essential.** |
-| **GitHub Releases** | [github.com/XRPLF/rippled/releases](https://github.com/XRPLF/rippled/releases) | Detailed release notes, changelogs |
+| **GitHub Releases** | [github.com/XRPLF/xrpld/releases](https://github.com/XRPLF/xrpld/releases) | Detailed release notes, changelogs |
 | **GitHub Watch** | Click "Watch" → "Custom" → "Releases" | Email notifications for new releases |
-| **RSS Feed** | `github.com/XRPLF/rippled/releases.atom` | For RSS readers |
+| **RSS Feed** | `github.com/XRPLF/xrpld/releases.atom` | For RSS readers |
 | **@XRPLOperations on X** | [x.com/XRPLOperations](https://x.com/XRPLOperations) | Operator-focused updates |
 | **Docker image tags** | [hub.docker.com/r/rippleci/xrpld/tags](https://hub.docker.com/r/rippleci/xrpld/tags) | New official image tags as releases ship |
 
@@ -3076,7 +3076,7 @@ Before upgrading:
    xrpld server_info | grep build_version
    ```
 
-2. **Read the release notes** - [GitHub Releases](https://github.com/XRPLF/rippled/releases)
+2. **Read the release notes** - [GitHub Releases](https://github.com/XRPLF/xrpld/releases)
    - Are there breaking changes?
    - Does this release require a config change?
    - Are there new amendments that will begin voting?
@@ -3153,7 +3153,7 @@ You can also build an image from the XRPLF signed DEB in about a minute. Do that
 3. Swap with `docker compose up -d --timeout 300 <service>`, never `down`
 4. Verify the version, your identity keys, `proposing`, and that the network sees your validations
 
-**Source:** [rippleci/xrpld on Docker Hub](https://hub.docker.com/r/rippleci/xrpld/tags), [Mayukha Vadari (Ripple): "this one auto updates as a part of the release process"](https://x.com/msvadari/status/2101364629037576276), [xrpllabsofficial retirement](https://github.com/WietseWind/docker-xrpld/issues/31), [Installing xrpld](https://github.com/XRPLF/rippled/blob/develop/docs/install.md), [XRPL Blog](https://xrpl.org/blog)
+**Source:** [rippleci/xrpld on Docker Hub](https://hub.docker.com/r/rippleci/xrpld/tags), [Mayukha Vadari (Ripple): "this one auto updates as a part of the release process"](https://x.com/msvadari/status/2101364629037576276), [xrpllabsofficial retirement](https://github.com/WietseWind/docker-xrpld/issues/31), [Installing xrpld](https://github.com/XRPLF/xrpld/blob/develop/docs/install.md), [XRPL Blog](https://xrpl.org/blog)
 
 ### Post-Upgrade Verification
 
@@ -3239,7 +3239,7 @@ Recent significant releases:
 - **3.0.0** (December 2025): Five new amendments including fixPriceOracleOrder, fixTokenEscrowV1, fixAMMClawbackRounding
 - **2.4.0**: Minimum version for many 2024-2025 amendments
 
-Check [GitHub Releases](https://github.com/XRPLF/rippled/releases) for the complete changelog.
+Check [GitHub Releases](https://github.com/XRPLF/xrpld/releases) for the complete changelog.
 
 ---
 
@@ -3285,7 +3285,7 @@ Use these to verify your node's visibility and check network status:
 |----------|-----|---------|
 | **XRPL Blog** | [xrpl.org/blog](https://xrpl.org/blog) | Release notes, amendment activations, technical updates |
 | **XRPChat** | [xrpchat.com](https://xrpchat.com) | Long-running community forum with technical discussions |
-| **GitHub Releases** | [github.com/XRPLF/rippled/releases](https://github.com/XRPLF/rippled/releases) | Release notes and changelogs |
+| **GitHub Releases** | [github.com/XRPLF/xrpld/releases](https://github.com/XRPLF/xrpld/releases) | Release notes and changelogs |
 
 **Twitter/X Accounts**
 
@@ -3300,7 +3300,7 @@ Use these to verify your node's visibility and check network status:
 |----------|-----|---------|
 | **Troubleshooting Guide** | [xrpl.org/docs/infrastructure/troubleshooting](https://xrpl.org/docs/infrastructure/troubleshooting) | Diagnosing problems, log messages, health checks |
 | **Known Amendments** | [xrpl.org/resources/known-amendments](https://xrpl.org/resources/known-amendments) | Amendment details and voting information |
-| **GitHub Issues** | [github.com/XRPLF/rippled/issues](https://github.com/XRPLF/rippled/issues) | Bug reports, feature requests |
+| **GitHub Issues** | [github.com/XRPLF/xrpld/issues](https://github.com/XRPLF/xrpld/issues) | Bug reports, feature requests |
 
 **Where to Ask Questions**
 
